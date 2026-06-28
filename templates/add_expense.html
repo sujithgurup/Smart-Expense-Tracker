@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <div class="glass-card">
+
+            <h1>
+                <i class="fa-solid fa-wallet"></i>
+                Add New Expense
+            </h1>
+
+            <p class="subtitle">
+                Keep track of every rupee you spend.
+            </p>
+
+            <form method="POST">
+
+                <div class="input-group">
+
+                    <label>Expense Name</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Example: Pizza, Petrol..."
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Category</label>
+
+                    <select name="category" required>
+
+                        <option value="">Select Category</option>
+
+                        <option>Food</option>
+
+                        <option>Travel</option>
+
+                        <option>Shopping</option>
+
+                        <option>Bills</option>
+
+                        <option>Education</option>
+
+                        <option>Entertainment</option>
+
+                        <option>Medical</option>
+
+                        <option>Investment</option>
+
+                        <option>Others</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        placeholder="Enter Amount"
+                        required>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn">
+
+                        <i class="fa-solid fa-circle-plus"></i>
+
+                        Save Expense
+
+                    </button>
+
+                    <a href="/" class="back-btn">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

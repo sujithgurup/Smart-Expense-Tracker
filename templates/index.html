@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            💰 <span>SmartExpense</span>
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <a href="/add" style="color:white;text-decoration:none;">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Expense
+                </a>
+            </li>
+
+            <li>
+                <a href="/expenses" style="color:white;text-decoration:none;">
+                    <i class="fa-solid fa-list"></i>
+                    View Expenses
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>Expense Dashboard 👋</h1>
+
+                <p>Track your daily expenses easily.</p>
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <h3>Total Expenses</h3>
+
+                <h2>₹ {{ total }}</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-list"></i>
+
+                <h3>Total Records</h3>
+
+                <h2>{{ expenses|length }}</h2>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h3>Project Status</h3>
+
+                <h2>Active</h2>
+
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="action-buttons">
+
+            <a href="/add">
+
+                <button class="btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Expense
+
+                </button>
+
+            </a>
+
+            <a href="/expenses">
+
+                <button class="btn">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    View Expenses
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- Recent Transactions -->
+
+        <div class="transactions">
+
+            <div class="title">
+
+                <h2>Recent Expenses</h2>
+
+                <a href="/expenses">
+
+                    <button class="btn">
+
+                        View All
+
+                    </button>
+
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Expense</th>
+
+                        <th>Category</th>
+
+                        <th>Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if expenses %}
+
+                        {% for expense in expenses %}
+
+                        <tr>
+
+                            <td>{{ expense.title }}</td>
+
+                            <td>{{ expense.category }}</td>
+
+                            <td>₹ {{ expense.amount }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="3">No Expenses Found</td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
